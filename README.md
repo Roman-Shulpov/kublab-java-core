@@ -2,9 +2,9 @@
 
 1. Установи [IntelliJ IDEA](https://www.jetbrains.com/idea/download/) и [Git](https://git-scm.com/downloads). В IntelliJ IDEA открой Project Structure → Project SDK и установи JDK 21 через Download JDK.
 2. Нажми Fork на GitHub. В своей копии выбери Code → HTTPS. В IntelliJ IDEA открой Git → Clone или Clone Repository и вставь ссылку.
-3. Через File → Open открой папку выбранного урока отдельно. В каждом задании свои классы Main и TaskTests.
+3. Открой корневой pom.xml как проект и импортируй Maven. Каждая папка урока — отдельный модуль, поэтому Main и TaskTests не конфликтуют.
 4. Открой описание в README.md урока. Напиши решение в Main.java. Запусти его зелёной стрелкой у main. Для открытых проверок запусти TaskTests из той же папки. В терминале: javac -encoding UTF-8 Main.java TaskTests.java, затем java TaskTests.
-5. Открой соответствующий урок KubLab, загрузи Main.java и вставь выданный код в поле подтверждения. Срок действия кода — 30 минут.
+5. Получишь ключ подключения в модуле 0 (https://kubteam.ru/KubLab/course/java-basics/setup). Вставь его, когда TaskTests спросит. Скопируй короткий код из консоли и введи на сайте. Код действует 30 минут.
 
 Локальные тесты показывают открытые примеры. Код выдаёт KubLab после серверной проверки. Ветки для отдельных уроков не нужны.
 
@@ -25,3 +25,6 @@
 - [48. Запись в файл](lesson-48/README.md)
 - [49. Enum (Перечисления)](lesson-49/README.md)
 - [50. Рекурсия](lesson-50/README.md)
+- [Проект: Импорт показаний](project-105/README.md)
+- [Проект: Архив показаний](project-106/README.md)
+- [Проект: Сумма цифр](project-107/README.md)
