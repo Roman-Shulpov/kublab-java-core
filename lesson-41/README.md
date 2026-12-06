@@ -34,6 +34,30 @@
 
     -1
 
+## Тренировочный пример
+
+Сохрани массив одним объектом. int[] поддерживает сериализацию. Передай весь массив в writeObject. Результат readObject имеет тип Object, поэтому его приводим обратно к int[].
+
+Попробуй пример отдельно. Если копируешь его в учебный Main.java, оставь существующую строку package.
+
+    public class Main {
+        public static void main(String[] args) throws Exception {
+            int[] values = {4, 0, -1};
+            var bytes = new java.io.ByteArrayOutputStream();
+            try (var out = new java.io.ObjectOutputStream(bytes)) {
+                out.writeObject(values);
+            }
+            try (var in = new java.io.ObjectInputStream(new java.io.ByteArrayInputStream(bytes.toByteArray()))) {
+                int[] restored = (int[]) in.readObject();
+                System.out.println(java.util.Arrays.toString(restored));
+            }
+        }
+    }
+
+Вывод
+
+    [4, 0, -1]
+
 ## Самопроверка
 
 Открой src/main/java/kublab/lesson41/Main.java, сохрани решение и запусти TaskTests рядом с ним. Сохрани первую строку package, чтобы IntelliJ различала уроки. Дополнительные классы можно объявить в том же файле без public. Печатай только оговорённый результат. После открытых примеров TaskTests отправит Main.java на проверку KubLab. Если все проверки пройдут, скопируй код зачёта из консоли и вставь его в этот урок KubLab.

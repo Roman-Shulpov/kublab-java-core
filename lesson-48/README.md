@@ -34,6 +34,30 @@ Files.writeString по умолчанию заменяет содержимое.
 
     Юг
 
+## Тренировочный пример
+
+Запиши текст, затем допиши строку. Первый writeString записывает текст, заменяя содержимое. Опция APPEND у второго вызова добавляет текст в конец. readString показывает, что получилось.
+
+Попробуй пример отдельно. Если копируешь его в учебный Main.java, оставь существующую строку package.
+
+    public class Main {
+        public static void main(String[] args) throws Exception {
+            var path = java.nio.file.Files.createTempFile("kublab-", ".txt");
+            try {
+                java.nio.file.Files.writeString(path, "Луна\n");
+                java.nio.file.Files.writeString(path, "Мир", java.nio.file.StandardOpenOption.APPEND);
+                System.out.println(java.nio.file.Files.readString(path));
+            } finally {
+                java.nio.file.Files.deleteIfExists(path);
+            }
+        }
+    }
+
+Вывод
+
+    Луна
+    Мир
+
 ## Самопроверка
 
 Открой src/main/java/kublab/lesson48/Main.java, сохрани решение и запусти TaskTests рядом с ним. Сохрани первую строку package, чтобы IntelliJ различала уроки. Дополнительные классы можно объявить в том же файле без public. Печатай только оговорённый результат. После открытых примеров TaskTests отправит Main.java на проверку KubLab. Если все проверки пройдут, скопируй код зачёта из консоли и вставь его в этот урок KubLab.

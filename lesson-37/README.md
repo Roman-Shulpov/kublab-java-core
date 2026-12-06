@@ -34,6 +34,31 @@ throw поднимает объект исключения прямо сейча
 
     OK
 
+## Тренировочный пример
+
+Останови метод при нарушении условия. Проверь аргумент до вычисления. throw немедленно выходит из метода. Код, вызвавший метод, решает, показать ошибку или передать её выше.
+
+Попробуй пример отдельно. Если копируешь его в учебный Main.java, оставь существующую строку package.
+
+    public class Main {
+        static int price(int amount) {
+            if (amount < 0) throw new IllegalArgumentException("Отрицательное количество");
+            return amount * 20;
+        }
+
+        public static void main(String[] args) {
+            try {
+                System.out.println(price(-1));
+            } catch (IllegalArgumentException error) {
+                System.out.println(error.getMessage());
+            }
+        }
+    }
+
+Вывод
+
+    Отрицательное количество
+
 ## Самопроверка
 
 Открой src/main/java/kublab/lesson37/Main.java, сохрани решение и запусти TaskTests рядом с ним. Сохрани первую строку package, чтобы IntelliJ различала уроки. Дополнительные классы можно объявить в том же файле без public. Печатай только оговорённый результат. После открытых примеров TaskTests отправит Main.java на проверку KubLab. Если все проверки пройдут, скопируй код зачёта из консоли и вставь его в этот урок KubLab.

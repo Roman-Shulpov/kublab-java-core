@@ -34,6 +34,29 @@ static-вложенный тип можно создать без экземпл
 
     Юг
 
+## Тренировочный пример
+
+Создай внутренний объект для каталога. Внутренний Entry связан с конкретным Catalog. Поэтому для создания используется catalog.new Entry(), а сам Entry видит поле title внешнего экземпляра.
+
+Попробуй пример отдельно. Если копируешь его в учебный Main.java, оставь существующую строку package.
+
+    public class Main {
+        static class Catalog {
+            String title = "Книги";
+            class Entry { String label() { return title; } }
+        }
+
+        public static void main(String[] args) {
+            Catalog catalog = new Catalog();
+            Catalog.Entry entry = catalog.new Entry();
+            System.out.println(entry.label());
+        }
+    }
+
+Вывод
+
+    Книги
+
 ## Самопроверка
 
 Открой src/main/java/kublab/lesson47/Main.java, сохрани решение и запусти TaskTests рядом с ним. Сохрани первую строку package, чтобы IntelliJ различала уроки. Дополнительные классы можно объявить в том же файле без public. Печатай только оговорённый результат. После открытых примеров TaskTests отправит Main.java на проверку KubLab. Если все проверки пройдут, скопируй код зачёта из консоли и вставь его в этот урок KubLab.

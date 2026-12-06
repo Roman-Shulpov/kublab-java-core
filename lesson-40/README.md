@@ -34,6 +34,29 @@ ObjectOutputStream записывает сериализуемый объект,
 
     0
 
+## Тренировочный пример
+
+Запиши объект и прочитай его обратно. ObjectOutputStream пишет объект в массив байтов через ByteArrayOutputStream. ObjectInputStream читает те же байты. Здесь десериализуются только данные, созданные этим же примером.
+
+Попробуй пример отдельно. Если копируешь его в учебный Main.java, оставь существующую строку package.
+
+    public class Main {
+        public static void main(String[] args) throws Exception {
+            var bytes = new java.io.ByteArrayOutputStream();
+            try (var out = new java.io.ObjectOutputStream(bytes)) {
+                out.writeObject("Луна");
+            }
+            try (var in = new java.io.ObjectInputStream(new java.io.ByteArrayInputStream(bytes.toByteArray()))) {
+                String name = (String) in.readObject();
+                System.out.println(name);
+            }
+        }
+    }
+
+Вывод
+
+    Луна
+
 ## Самопроверка
 
 Открой src/main/java/kublab/lesson40/Main.java, сохрани решение и запусти TaskTests рядом с ним. Сохрани первую строку package, чтобы IntelliJ различала уроки. Дополнительные классы можно объявить в том же файле без public. Печатай только оговорённый результат. После открытых примеров TaskTests отправит Main.java на проверку KubLab. Если все проверки пройдут, скопируй код зачёта из консоли и вставь его в этот урок KubLab.

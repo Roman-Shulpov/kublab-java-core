@@ -34,6 +34,27 @@
 
     1
 
+## Тренировочный пример
+
+Перехвати ошибку разбора числа. В try выполняется обычный путь. Когда parseInt выбрасывает NumberFormatException, Java переходит в соответствующий catch и печатает результат для неверного ввода.
+
+Попробуй пример отдельно. Если копируешь его в учебный Main.java, оставь существующую строку package.
+
+    public class Main {
+        public static void main(String[] args) {
+            String text = "пять";
+            try {
+                System.out.println(Integer.parseInt(text));
+            } catch (NumberFormatException error) {
+                System.out.println("Введи цифры");
+            }
+        }
+    }
+
+Вывод
+
+    Введи цифры
+
 ## Самопроверка
 
 Открой src/main/java/kublab/lesson36/Main.java, сохрани решение и запусти TaskTests рядом с ним. Сохрани первую строку package, чтобы IntelliJ различала уроки. Дополнительные классы можно объявить в том же файле без public. Печатай только оговорённый результат. После открытых примеров TaskTests отправит Main.java на проверку KubLab. Если все проверки пройдут, скопируй код зачёта из консоли и вставь его в этот урок KubLab.

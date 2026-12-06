@@ -34,6 +34,35 @@ transient отключает сохранение поля. При станда�
 
     Юг 0
 
+## Тренировочный пример
+
+Исключи временное поле. Класс с Serializable может быть записан в поток. transient оставляет cache за пределами потока, при чтении int получает 0. serialVersionUID участвует в проверке совместимости версии класса.
+
+Попробуй пример отдельно. Если копируешь его в учебный Main.java, оставь существующую строку package.
+
+    public class Main {
+        static class Reading implements java.io.Serializable {
+            private static final long serialVersionUID = 1L;
+            int value = 17;
+            transient int cache = 70;
+        }
+
+        public static void main(String[] args) throws Exception {
+            var bytes = new java.io.ByteArrayOutputStream();
+            try (var out = new java.io.ObjectOutputStream(bytes)) {
+                out.writeObject(new Reading());
+            }
+            try (var in = new java.io.ObjectInputStream(new java.io.ByteArrayInputStream(bytes.toByteArray()))) {
+                Reading restored = (Reading) in.readObject();
+                System.out.println(restored.value + " " + restored.cache);
+            }
+        }
+    }
+
+Вывод
+
+    17 0
+
 ## Самопроверка
 
 Открой src/main/java/kublab/lesson42/Main.java, сохрани решение и запусти TaskTests рядом с ним. Сохрани первую строку package, чтобы IntelliJ различала уроки. Дополнительные классы можно объявить в том же файле без public. Печатай только оговорённый результат. После открытых примеров TaskTests отправит Main.java на проверку KubLab. Если все проверки пройдут, скопируй код зачёта из консоли и вставь его в этот урок KubLab.

@@ -34,6 +34,30 @@ try без подходящего catch не сможет обработать I
 
     Ошибка
 
+## Тренировочный пример
+
+Объяви checked-исключение. throws в объявлении предупреждает вызывающий код о возможной ошибке. throw внутри метода создаёт эту ошибку на конкретном входе. В main она обработана через catch.
+
+Попробуй пример отдельно. Если копируешь его в учебный Main.java, оставь существующую строку package.
+
+    public class Main {
+        static void load(boolean found) throws java.io.IOException {
+            if (!found) throw new java.io.IOException("Нет файла");
+        }
+
+        public static void main(String[] args) throws Exception {
+            try {
+                load(false);
+            } catch (java.io.IOException error) {
+                System.out.println(error.getMessage());
+            }
+        }
+    }
+
+Вывод
+
+    Нет файла
+
 ## Самопроверка
 
 Открой src/main/java/kublab/lesson38/Main.java, сохрани решение и запусти TaskTests рядом с ним. Сохрани первую строку package, чтобы IntelliJ различала уроки. Дополнительные классы можно объявить в том же файле без public. Печатай только оговорённый результат. После открытых примеров TaskTests отправит Main.java на проверку KubLab. Если все проверки пройдут, скопируй код зачёта из консоли и вставь его в этот урок KubLab.

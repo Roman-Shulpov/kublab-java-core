@@ -34,6 +34,24 @@
 
     1
 
+## Тренировочный пример
+
+Закрой ресурс при выходе из try. Создай ресурс прямо в скобках try. Когда управление выйдет из блока, Java вызовет close, даже при исключении. StringReader позволяет проверить это без внешнего файла.
+
+Попробуй пример отдельно. Если копируешь его в учебный Main.java, оставь существующую строку package.
+
+    public class Main {
+        public static void main(String[] args) throws Exception {
+            try (var reader = new java.io.StringReader("Java")) {
+                System.out.println((char) reader.read());
+            }
+        }
+    }
+
+Вывод
+
+    J
+
 ## Самопроверка
 
 Открой src/main/java/kublab/lesson39/Main.java, сохрани решение и запусти TaskTests рядом с ним. Сохрани первую строку package, чтобы IntelliJ различала уроки. Дополнительные классы можно объявить в том же файле без public. Печатай только оговорённый результат. После открытых примеров TaskTests отправит Main.java на проверку KubLab. Если все проверки пройдут, скопируй код зачёта из консоли и вставь его в этот урок KubLab.

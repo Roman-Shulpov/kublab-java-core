@@ -34,6 +34,28 @@
 
     Отчёт: 0
 
+## Тренировочный пример
+
+Реализуй недостающее действие в потомке. У abstract-метода есть имя и результат, а формулу определяет потомок. Создай экземпляр Square и вызови его через переменную Shape.
+
+Попробуй пример отдельно. Если копируешь его в учебный Main.java, оставь существующую строку package.
+
+    public class Main {
+        abstract static class Shape { abstract int area(); }
+        static class Square extends Shape {
+            @Override int area() { return 4 * 4; }
+        }
+
+        public static void main(String[] args) {
+            Shape shape = new Square();
+            System.out.println(shape.area());
+        }
+    }
+
+Вывод
+
+    16
+
 ## Самопроверка
 
 Открой src/main/java/kublab/lesson45/Main.java, сохрани решение и запусти TaskTests рядом с ним. Сохрани первую строку package, чтобы IntelliJ различала уроки. Дополнительные классы можно объявить в том же файле без public. Печатай только оговорённый результат. После открытых примеров TaskTests отправит Main.java на проверку KubLab. Если все проверки пройдут, скопируй код зачёта из консоли и вставь его в этот урок KubLab.
