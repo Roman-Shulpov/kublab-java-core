@@ -6,7 +6,7 @@
 
 Ввод:
 ```text
-4 BMX KUB BMX ZMKD
+4 RPG KUB RPG GEAR
 ```
 
 Вывод:

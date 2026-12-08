@@ -6,7 +6,7 @@
 
 Ввод:
 ```text
-BMX BMX
+RPG RPG
 ```
 
 Вывод:
