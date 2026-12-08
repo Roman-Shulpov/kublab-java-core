@@ -40,15 +40,17 @@ try без подходящего catch не сможет обработать I
 
 Попробуй пример отдельно. Если копируешь его в учебный Main.java, оставь существующую строку package.
 
+    import java.io.IOException;
+
     public class Main {
-        static void load(boolean found) throws java.io.IOException {
-            if (!found) throw new java.io.IOException("Нет файла");
+        static void load(boolean found) throws IOException {
+            if (!found) throw new IOException("Нет файла");
         }
 
         public static void main(String[] args) throws Exception {
             try {
                 load(false);
-            } catch (java.io.IOException error) {
+            } catch (IOException error) {
                 System.out.println(error.getMessage());
             }
         }

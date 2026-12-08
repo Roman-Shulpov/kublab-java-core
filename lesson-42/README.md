@@ -40,19 +40,25 @@ transient отключает сохранение поля. При станда�
 
 Попробуй пример отдельно. Если копируешь его в учебный Main.java, оставь существующую строку package.
 
+    import java.io.ByteArrayInputStream;
+    import java.io.ByteArrayOutputStream;
+    import java.io.ObjectInputStream;
+    import java.io.ObjectOutputStream;
+    import java.io.Serializable;
+
     public class Main {
-        static class Reading implements java.io.Serializable {
+        static class Reading implements Serializable {
             private static final long serialVersionUID = 1L;
             int value = 17;
             transient int cache = 70;
         }
 
         public static void main(String[] args) throws Exception {
-            var bytes = new java.io.ByteArrayOutputStream();
-            try (var out = new java.io.ObjectOutputStream(bytes)) {
+            var bytes = new ByteArrayOutputStream();
+            try (var out = new ObjectOutputStream(bytes)) {
                 out.writeObject(new Reading());
             }
-            try (var in = new java.io.ObjectInputStream(new java.io.ByteArrayInputStream(bytes.toByteArray()))) {
+            try (var in = new ObjectInputStream(new ByteArrayInputStream(bytes.toByteArray()))) {
                 Reading restored = (Reading) in.readObject();
                 System.out.println(restored.value + " " + restored.cache);
             }

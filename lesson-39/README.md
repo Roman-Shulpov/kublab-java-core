@@ -40,9 +40,11 @@
 
 Попробуй пример отдельно. Если копируешь его в учебный Main.java, оставь существующую строку package.
 
+    import java.io.StringReader;
+
     public class Main {
         public static void main(String[] args) throws Exception {
-            try (var reader = new java.io.StringReader("Java")) {
+            try (var reader = new StringReader("Java")) {
                 System.out.println((char) reader.read());
             }
         }

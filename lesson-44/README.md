@@ -40,17 +40,19 @@ Path.of создаёт путь, а не сам файл. Files.readString чи�
 
 Попробуй пример отдельно. Если копируешь его в учебный Main.java, оставь существующую строку package.
 
+    import java.nio.file.Files;
+
     public class Main {
         public static void main(String[] args) throws Exception {
-            var path = java.nio.file.Files.createTempFile("kublab-", ".txt");
+            var path = Files.createTempFile("kublab-", ".txt");
             try {
-                java.nio.file.Files.writeString(path, "Луна\nМир");
-                try (var reader = java.nio.file.Files.newBufferedReader(path)) {
+                Files.writeString(path, "Луна\nМир");
+                try (var reader = Files.newBufferedReader(path)) {
                     String line;
                     while ((line = reader.readLine()) != null) System.out.println(line);
                 }
             } finally {
-                java.nio.file.Files.deleteIfExists(path);
+                Files.deleteIfExists(path);
             }
         }
     }

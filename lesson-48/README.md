@@ -40,15 +40,18 @@ Files.writeString по умолчанию заменяет содержимое.
 
 Попробуй пример отдельно. Если копируешь его в учебный Main.java, оставь существующую строку package.
 
+    import java.nio.file.Files;
+    import java.nio.file.StandardOpenOption;
+
     public class Main {
         public static void main(String[] args) throws Exception {
-            var path = java.nio.file.Files.createTempFile("kublab-", ".txt");
+            var path = Files.createTempFile("kublab-", ".txt");
             try {
-                java.nio.file.Files.writeString(path, "Луна\n");
-                java.nio.file.Files.writeString(path, "Мир", java.nio.file.StandardOpenOption.APPEND);
-                System.out.println(java.nio.file.Files.readString(path));
+                Files.writeString(path, "Луна\n");
+                Files.writeString(path, "Мир", StandardOpenOption.APPEND);
+                System.out.println(Files.readString(path));
             } finally {
-                java.nio.file.Files.deleteIfExists(path);
+                Files.deleteIfExists(path);
             }
         }
     }
