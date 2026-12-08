@@ -1,30 +1,37 @@
-# KubLab · Исключения, файлы и продвинутые темы
+# KubLab · Java Core
 
-1. Установи [IntelliJ IDEA](https://www.jetbrains.com/idea/download/) и [Git](https://git-scm.com/downloads). В IntelliJ IDEA открой Project Structure → Project SDK и установи JDK 21 через Download JDK.
-2. В уроке нажми «Скопировать ссылку для клонирования». В IntelliJ IDEA открой Git → Clone или Clone Repository и вставь адрес. Если хочешь отправлять изменения на GitHub, сначала сделай Fork и скопируй HTTPS-адрес своей копии. Уже клонировал старую структуру? Сохрани свои решения и открой свежий клон в отдельной папке. Перенеси своё решение в новый Main.java, сохранив строку package.
-3. Открой корневой pom.xml как проект и импортируй Maven. Каждая папка урока — отдельный модуль, поэтому Main и TaskTests не конфликтуют.
-4. Открой описание в README.md урока. Напиши решение в Main.java. Запусти его зелёной стрелкой у main. Для открытых проверок запусти TaskTests из той же папки. Оба файла лежат внутри src/main/java. Зелёная стрелка у main в TaskTests запускает проверку именно этого урока.
-5. TaskTests автоматически отправит Main.java на проверку KubLab. Скопируй «Код зачёта» из консоли и вставь его в тот же урок. Форма поставит тире и переведёт буквы в верхний регистр. Код можно использовать один раз, в удобное время.
+Ветка release/courses-v3. Открой pom.xml в IntelliJ IDEA, выбери JDK 21. В папке урока README.md — условие, Main.java — решение, TaskTests.java — проверка. Номера папок постоянные; порядок обучения указан на сайте.
 
-Локальные тесты показывают открытые примеры. Код выдаёт KubLab после серверной проверки. Ветки для отдельных уроков не нужны.
-
-## Уроки
-
-- [36. Исключения (часть 1). Обработка исключений.](lesson-36/README.md)
-- [37. Исключения (часть 2). Выбрасывание исключений.](lesson-37/README.md)
-- [38. Исключения (часть 3). Checked и Unchecked исключения.](lesson-38/README.md)
-- [39. Исключения (часть 4)](lesson-39/README.md)
-- [44. Чтение из файла](lesson-44/README.md)
-- [48. Запись в файл](lesson-48/README.md)
-- [40. Сериализация (часть 1)](lesson-40/README.md)
-- [41. Сериализация (часть 2). Сериализация массивов.](lesson-41/README.md)
-- [42. Сериализация (часть 3). Transient, serialVersionUID.](lesson-42/README.md)
-- [46. Метод equals() и String Pool](lesson-46/README.md)
-- [43. Анонимные классы](lesson-43/README.md)
-- [45. Абстрактные классы](lesson-45/README.md)
-- [47. Вложенные классы](lesson-47/README.md)
-- [49. Enum (Перечисления)](lesson-49/README.md)
-- [50. Рекурсия](lesson-50/README.md)
-- [Проект: Импорт показаний](project-105/README.md)
-- [Проект: Архив показаний](project-106/README.md)
-- [Проект: Сумма цифр](project-107/README.md)
+- [lesson-51](lesson-51/README.md) · Первые программы и условия
+- [lesson-52](lesson-52/README.md) · Первые программы и условия
+- [lesson-54](lesson-54/README.md) · Циклы, массивы и отладка
+- [lesson-62](lesson-62/README.md) · Циклы, массивы и отладка
+- [lesson-53](lesson-53/README.md) · Методы и работа со строками
+- [lesson-46](lesson-46/README.md) · Классы и объекты
+- [lesson-55](lesson-55/README.md) · Классы и объекты
+- [lesson-49](lesson-49/README.md) · Классы и объекты
+- [lesson-45](lesson-45/README.md) · Продвинутое ООП
+- [lesson-47](lesson-47/README.md) · Продвинутое ООП
+- [lesson-43](lesson-43/README.md) · Продвинутое ООП
+- [project-110](project-110/README.md) · Продвинутое ООП
+- [lesson-56](lesson-56/README.md) · Коллекции и Generics
+- [lesson-57](lesson-57/README.md) · Коллекции и Generics
+- [lesson-58](lesson-58/README.md) · Коллекции и Generics
+- [lesson-59](lesson-59/README.md) · Коллекции и Generics
+- [lesson-64](lesson-64/README.md) · Коллекции и Generics
+- [lesson-60](lesson-60/README.md) · Коллекции и Generics
+- [lesson-61](lesson-61/README.md) · Коллекции и Generics
+- [lesson-36](lesson-36/README.md) · Исключения
+- [lesson-37](lesson-37/README.md) · Исключения
+- [lesson-38](lesson-38/README.md) · Исключения
+- [lesson-39](lesson-39/README.md) · Исключения
+- [project-105](project-105/README.md) · Исключения
+- [lesson-44](lesson-44/README.md) · Файлы и сохранение данных
+- [lesson-48](lesson-48/README.md) · Файлы и сохранение данных
+- [lesson-40](lesson-40/README.md) · Файлы и сохранение данных
+- [lesson-41](lesson-41/README.md) · Файлы и сохранение данных
+- [lesson-42](lesson-42/README.md) · Файлы и сохранение данных
+- [project-106](project-106/README.md) · Файлы и сохранение данных
+- [lesson-50](lesson-50/README.md) · Алгоритмы и тестирование
+- [lesson-63](lesson-63/README.md) · Алгоритмы и тестирование
+- [project-107](project-107/README.md) · Алгоритмы и тестирование
